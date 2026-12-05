@@ -232,3 +232,31 @@
     early();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* تنظيف آثار النسخ القديمة على نفس النطاق (github.io): نسخة /Muslim/ و/Al-muslim/ القديمة وكاشاتها،
+   وكاشات الواجهة بالتسمية القديمة. لا يمسّ أي موقع آخر للمالك (NAQSH وLanguWay…) ولا بيانات المستخدم. */
+(function () {
+    try {
+        var KEY = 'mihrabi-legacy-clean-v2';
+        if (localStorage.getItem(KEY)) return;
+        var OLD = /^\/(Muslim|Al-muslim|al-muslim|muslim)\//;
+        setTimeout(function () {
+            var jobs = [];
+            try {
+                if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
+                    jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+                        return Promise.all(rs.filter(function (r) { try { return OLD.test(new URL(r.scope).pathname); } catch (e) { return false; } })
+                            .map(function (r) { return r.unregister(); }));
+                    }));
+            } catch (e) { }
+            try {
+                if (window.caches)
+                    jobs.push(caches.keys().then(function (ks) {
+                        return Promise.all(ks.filter(function (k) { return /^muslim-shell-(muslim|al-muslim)-/.test(k) || /^muslim-shell-[0-9a-f]{10}$/.test(k) || /^muslim-shell-v\d+/.test(k); })
+                            .map(function (k) { return caches.delete(k); }));
+                    }));
+            } catch (e) { }
+            Promise.all(jobs).then(function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) { } }, function () { });
+        }, 9000);
+    } catch (e) { }
+})();

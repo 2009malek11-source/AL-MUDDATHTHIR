@@ -44,7 +44,7 @@ html.v6-intro #updToast{display:none!important}
 <script>window.MSH=function(t,q){try{return window.MSearch?window.MSearch.grade(q,t)>0:String(t==null?'':t).includes(q)}catch(e){return String(t==null?'':t).includes(q)}};</script>
 <script>
 document.documentElement.classList.add('v6-intro');
-window.__b = '8f2523afca'; window.__t = 1796456717;
+window.__b = 'cea1f9f6bf'; window.__t = 1796474701;
 </script><script>
 (function () {
     try {
@@ -1406,7 +1406,7 @@ let repeatAyahState = null;
 function filterRepeatReaders() { const q = (document.getElementById('repeatReaderSearch')?.value || '').toLowerCase(); const r = document.getElementById('repeatReciter'); if (!r)
     return; const keep = RECITERS.map((x, i) => ({ x, i })).filter(o => !q || MSH(o.x.name,q) || MSH(o.x.rewaya,q)); r.innerHTML = keep.map(o => `<option value="${o.i}">${xSafe(o.x.name)} — ${xSafe(o.x.rewaya)}</option>`).join(''); }
 const AYAH_AUDIO_EDITIONS = {
-    'ماهر المعيقلي': 'ar.mahermuaiqly', 'مشاري راشد العفاسي': 'ar.alafasy', 'مشاري العفاسي': 'ar.alafasy', 'عبدالرحمن السديس': 'ar.sudais', 'سعود الشريم': 'ar.shuraim', 'أحمد بن علي العجمي': 'ar.ahmedajamy', 'أحمد العجمي': 'ar.ahmedajamy', 'أبو بكر الشاطري': 'ar.shaatree', 'عبدالباسط عبدالصمد': 'ar.abdulbasit', 'عبد الباسط عبدالصمد': 'ar.abdulbasit', 'هاني الرفاعي': 'ar.hanirifai', 'محمد أيوب': 'ar.muhammadayyoub', 'محمد جبريل': 'ar.muhammadjibreel', 'الحصري': 'ar.husary'
+    'ماهر المعيقلي': 'ar.mahermuaiqly', 'مشاري راشد العفاسي': 'ar.alafasy', 'مشاري العفاسي': 'ar.alafasy', 'عبدالرحمن السديس': 'ar.abdurrahmaansudais', 'سعود الشريم': 'ar.saoodshuraym', 'أحمد بن علي العجمي': 'ar.ahmedajamy', 'أحمد العجمي': 'ar.ahmedajamy', 'أبو بكر الشاطري': 'ar.shaatree', 'عبدالباسط عبدالصمد': 'ar.abdulsamad', 'عبد الباسط عبدالصمد': 'ar.abdulsamad', 'هاني الرفاعي': 'ar.hanirifai', 'محمد أيوب': 'ar.muhammadayyoub', 'محمد جبريل': 'ar.muhammadjibreel', 'الحصري': 'ar.husary'
 };
 const SURAH_AYAH_OFFSETS = [0, 7, 286, 493, 669, 789, 954, 1160, 1235, 1364, 1473, 1596, 1705, 1750, 1802, 1900, 2029, 2140, 2250, 2348, 2483, 2595, 2673, 2791, 2855, 2935, 3159, 3252, 3340, 3409, 3469, 3503, 3533, 3606, 3660, 3705, 3788, 3876, 3945, 3994, 4058, 4133, 4218, 4272, 4325, 4414, 4473, 4517, 4545, 4583, 4612, 4630, 4675, 4722, 4774, 4799, 4841, 4885, 4945, 4983, 5076, 5104, 5150, 5168, 5187, 5209, 5223, 5264, 5316, 5375, 5414, 5455, 5493, 5531, 5596, 5622, 5672, 5692, 5710, 5731, 5758, 5800, 5831, 5851, 5864, 5881, 5893, 5909, 5930, 5948, 5967, 5993, 6016, 6043, 6058, 6073, 6083, 6090, 6098, 6106, 6115, 6124, 6130, 6138, 6146, 6154, 6161, 6168, 6176, 6183, 6190, 6197, 6204, 6211, 6218, 6225, 6232];
 function ayahEditionForReader(r) { const name = String(r?.name || ''); for (const k of Object.keys(AYAH_AUDIO_EDITIONS)) {
@@ -9389,19 +9389,19 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
     const RECITERS = [
         ['مشاري راشد العفاسي', 'Alafasy_128kbps', 'ar.alafasy'],
         ['ماهر المعيقلي', 'MaherAlMuaiqly128kbps', 'ar.mahermuaiqly'],
-        ['عبد الرحمن السديس', 'Abdurrahmaan_As-Sudais_192kbps', 'ar.sudais'],
-        ['سعود الشريم', 'Saood_ash-Shuraym_128kbps', 'ar.shuraim'],
+        ['عبد الرحمن السديس', 'Abdurrahmaan_As-Sudais_192kbps', 'ar.abdurrahmaansudais'],
+        ['سعود الشريم', 'Saood_ash-Shuraym_128kbps', 'ar.saoodshuraym'],
         ['أحمد بن علي العجمي', 'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net', 'ar.ahmedajamy'],
         ['أبو بكر الشاطري', 'Abu_Bakr_Ash-Shaatree_128kbps', 'ar.shaatree'],
         ['هاني الرفاعي', 'Hani_Rifai_192kbps', 'ar.hanirifai'],
         ['محمد أيوب', 'Muhammad_Ayyoub_128kbps', 'ar.muhammadayyoub'],
         ['محمد جبريل', 'Muhammad_Jibreel_128kbps', 'ar.muhammadjibreel'],
-        ['عبد الباسط عبد الصمد (مرتل)', 'Abdul_Basit_Murattal_192kbps', 'ar.abdulbasitmurattal'],
+        ['عبد الباسط عبد الصمد (مرتل)', 'Abdul_Basit_Murattal_192kbps', 'ar.abdulsamad'],
         ['عبد الباسط عبد الصمد (مجوّد)', 'Abdul_Basit_Mujawwad_128kbps', ''],
         ['محمود خليل الحصري', 'Husary_128kbps', 'ar.husary'],
         ['محمود خليل الحصري (مجوّد)', 'Husary_128kbps_Mujawwad', ''],
         ['محمود خليل الحصري (المعلّم)', 'Husary_Muallim_128kbps', ''],
-        ['محمد صديق المنشاوي (مرتل)', 'Minshawy_Murattal_128kbps', 'ar.minshawi'],
+        ['محمد صديق المنشاوي (مرتل)', 'Minshawy_Murattal_128kbps', ''],
         ['محمد صديق المنشاوي (مجوّد)', 'Minshawy_Mujawwad_192kbps', ''],
         ['علي الحذيفي', 'Hudhaify_128kbps', 'ar.hudhaify'],
         ['سعد الغامدي', 'Ghamadi_40kbps', ''],
@@ -12817,8 +12817,8 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
 <link rel="stylesheet" href="plus.94730487f9.css?h=34d7f5b380">
 <script src="adhan-config.6ae52d635c.js?h=6ae52d635c"></script>
 <script src="prayer.c5beb1abed.js?h=2a250748f3"></script>
-<script src="push-client.4214f64b48.js?h=32a86459f5"></script><script src="pushprompt.0000000000.js?h=5ff1d44364"></script><script src="audio-manager.6c123ab5bd.js?h=6a49ac1d15"></script><script src="notifications.05589a9a61.js?h=1b5300e12c"></script><script src="notification-settings.bc601aaa58.js?h=bc601aaa58"></script><script src="prayer-notifications.610021a76a.js?h=610021a76a"></script><script src="iqama-notifications.8e8180306f.js?h=8e8180306f"></script><script src="adhkar-notifications.a924207814.js?h=a924207814"></script><script src="backgrounds.a7c6d115bb.js?h=b6c10c7ad8"></script>
-<script src="bg-user.0a4a84fb50.js?h=6efcf5890c" defer></script><script src="updater.99922a2b88.js?h=e6c50c55aa"></script>
+<script src="push-client.4214f64b48.js?h=32a86459f5"></script><script src="pushprompt.0000000000.js?h=5ff1d44364"></script><script src="audio-manager.6c123ab5bd.js?h=6a49ac1d15"></script><script src="notifications.05589a9a61.js?h=ca348249c1"></script><script src="notification-settings.bc601aaa58.js?h=bc601aaa58"></script><script src="prayer-notifications.610021a76a.js?h=610021a76a"></script><script src="iqama-notifications.8e8180306f.js?h=8e8180306f"></script><script src="adhkar-notifications.a924207814.js?h=a924207814"></script><script src="backgrounds.a7c6d115bb.js?h=b6c10c7ad8"></script>
+<script src="bg-user.0a4a84fb50.js?h=6efcf5890c" defer></script><script src="updater.99922a2b88.js?h=c0b58a018f"></script>
 <script src="calendar.abb99a59d5.js?h=7b64af3e13"></script><script src="radius.f2a462260f.js?h=f2a462260f"></script><script src="favorites-ui.6030262305.js?h=6030262305"></script>
 
 <script src="mushaf.2c3d9931e4.js?h=7aa26d07cc"></script>
@@ -12836,6 +12836,6 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
 <script src="theme-plus.a2c3129997.js?h=a2c3129997" defer></script>
 <script src="mushaf-plus.c979ad5995.js?h=ffa99cc1a7" defer></script>
 <script src="ui-plus.3b0b586a3b.js?h=095a04d9ac" defer></script>
-<script src="site-control.bc98139727.js?h=9bd789ed5e" defer></script>
+<script src="site-control.bc98139727.js?h=9c20569342" defer></script>
 <script src="support.166ac2135b.js?h=75be9dab09" defer></script></body>
 </html>

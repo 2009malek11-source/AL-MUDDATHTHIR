@@ -213,7 +213,15 @@
     /* ---------------- الإطلاق ---------------- */
     function dueNow() {
         var now = Date.now(), out = [];
-        events.forEach(function (e) { if (!fired[e.id] && e.t <= now && now - e.t <= e.grace) out.push(e); });
+        /* الخادم يرسل الإشعارات والتطبيق مغلق؛ فلا نعيد عرض ما فات عند الفتح (لا تراكم) */
+        var srv = false; try { var ps = JSON.parse(localStorage.getItem('muslim-v115-push') || '{}'); srv = !!(ps && ps.on) && Notification.permission === 'granted'; } catch (x) { }
+        events.forEach(function (e) {
+            if (fired[e.id] || e.t > now) return;
+            var late = now - e.t, g = Math.min(e.grace, 15 * 60e3);
+            if (srv && e.kind !== 'test') g = Math.min(g, 75e3);
+            if (late <= g) out.push(e);
+            else if (late <= e.grace) { fired[e.id] = now; db.markFired(e.id, now).catch(function () { }); }
+        });
         return out;
     }
     async function tick() {

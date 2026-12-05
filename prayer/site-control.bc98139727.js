@@ -202,7 +202,7 @@
         setTimeout(function () { try { if (navigator.onLine === false) return; if (t.tagName === 'IMG' && t.complete && t.naturalWidth > 0) return; errs.push({ s: cur, k: 'load', m: String(u).slice(0, 120) }); } catch (x) { } }, 8000);
     } }, true);
     window.addEventListener('unhandledrejection', function (e) { var m = String((e.reason && e.reason.message) || e.reason || '');
-        if (/^(Load failed|Failed to fetch|NetworkError|The network connection was lost|The Internet connection appears to be offline|Network request failed|The operation was aborted|The user aborted|signal is aborted|timeout|AbortError)/i.test(m) || (e.reason && e.reason.name === 'AbortError')) return;   /* انقطاع شبكة عابر لا خلل برمجي */
+        if (/^(Load failed|Failed to fetch|NetworkError|network error|The network connection was lost|The Internet connection appears to be offline|Network request failed|The operation was aborted|The user aborted|signal is aborted|timeout|AbortError)/i.test(m) || (e.reason && e.reason.name === 'AbortError')) return;   /* انقطاع شبكة عابر لا خلل برمجي */
         errs.push({ s: cur, k: 'promise', m: m.slice(0, 160) }); });
     window.addEventListener('pagehide', function () { send('end', true); });
     document.addEventListener('visibilitychange', function () { lastTick = Date.now(); });

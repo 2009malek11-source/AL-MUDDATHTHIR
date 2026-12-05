@@ -168,6 +168,14 @@
         } else reloadTo(tag);
     }
     if (navigator.serviceWorker) {
+        /* نسخة جديدة تولّت الصفحة (تفعيل فوري في sw.js): أثناء المقدمة نعيد التحميل فورًا، وإلا عند العودة للتطبيق */
+        var hadCtl = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (!hadCtl || accepted || swapped || window.__mCC) return; window.__mCC = 1;
+            var ie = $('v6Intro');
+            if (ie && !/\bout\b/.test(ie.className) && !playing()) { window.__mReloading = 1; if (reloadGuard()) location.reload(); else window.__mReloading = 0; }
+            else { try { sessionStorage.setItem('muslim-upd-onshow', '1'); } catch (e) { } }
+        });
         navigator.serviceWorker.getRegistration().then(track).catch(function () { });
         setInterval(function () { if (document.visibilityState === 'visible') swUpdate(); }, 30 * 60000);
     }
@@ -192,7 +200,7 @@
         (function w() {
             if (typeof window.getMp3QuranReciters !== 'function') { if (Date.now() - t0 < 15000) return setTimeout(w, 200); return done(); }
             var p; try { p = window.getMp3QuranReciters(); } catch (e) { return done(); }
-            Promise.race([p, new Promise(function (r) { setTimeout(r, 25000); })]).then(done, done);
+            Promise.race([p.then(function () { try { window.v200PrimeReaders && window.v200PrimeReaders(); } catch (e) { } }), new Promise(function (r) { setTimeout(r, 25000); })]).then(done, done);
         })();
     }
     /* نسخة جديدة نزلت سابقًا وتنتظر (waiting): تُفعَّل أثناء المقدمة ثم يُعاد التحميل، فلا تظهر النسخة القديمة */
@@ -211,7 +219,7 @@
     }
     function early() {
         legacyClean();
-        if (busy || !window.fetch || navigator.onLine === false) return;
+        if (busy || !window.fetch || navigator.onLine === false) { window.__mChecking = false; return; }
         swapWaitingDuringIntro();
         window.__mChecking = true; window.__mRd = true;
         var n = 0, t0 = Date.now(), TO = [6500, 12000, 20000, 30000];

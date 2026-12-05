@@ -2335,6 +2335,14 @@
     }
     var loading = null;
     function fetchReciters() {
+        /* نفس المصدر المخزَّن الذي يُحمَّل أثناء شاشة البداية (لا تحميل ثانٍ عند فتح القسم) */
+        if (typeof window.getMp3QuranReciters === 'function') {
+            try { return window.getMp3QuranReciters().then(function (l) { if (Array.isArray(l) && l.length) return l; throw new Error('empty'); }).catch(function () { window.__v105RecP = null; return fetchRecNet(); }); } catch (e) { }
+        }
+        return fetchRecNet();
+    }
+    window.v200PrimeReaders = function () { try { if (!fromSnapshot()) loadRec(); } catch (e) { } };
+    function fetchRecNet() {
         var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 15000);
         return fetch('https://www.mp3quran.net/api/v3/reciters?language=ar', { signal: ctl.signal }).then(function (r) { clearTimeout(t); if (!r.ok)
             throw new Error('http'); return r.json(); }).then(function (j) { return j.reciters || []; });

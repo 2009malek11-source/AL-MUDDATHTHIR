@@ -44,7 +44,7 @@ html.v6-intro #updToast{display:none!important}
 <script>window.MSH=function(t,q){try{return window.MSearch?window.MSearch.grade(q,t)>0:String(t==null?'':t).includes(q)}catch(e){return String(t==null?'':t).includes(q)}};</script>
 <script>
 document.documentElement.classList.add('v6-intro');
-window.__b = '83e257a69f'; window.__t = 1796474701;
+window.__b = 'f790e08b6f'; window.__t = 1796492894;
 </script><script>
 (function () {
     try {
@@ -252,6 +252,7 @@ html{--mushaf-font:28px}
     window.v6IntroSkip = out;
     /* زيارة ثانية في الجلسة نفسها: لا تُعاد المقدمة كاملة، لكن لا يُعرض الموقع قبل التأكد من أحدث نسخة (بحد أقصى قصير) */
     var quick = !!seen;
+    if (navigator.onLine !== false && window.fetch) window.__mChecking = true;   /* يُغلق من updater.js بعد فحص version.json */
     if (seen && navigator.onLine === false) { out(); return; }
     if (el > 80 && e) {
         try {
@@ -262,15 +263,18 @@ html{--mushaf-font:28px}
         } catch (x) { }
     }
     /* نقاط التحميل + انتظار فحص أحدث نسخة عند ضعف الإنترنت (حتى 9 ثوانٍ) ثم يُفتح الموقع بما هو متاح */
-    var dots = null, t9 = Date.now() - el + 80000, tSlow = Date.now() - el + 7000;
+    var dots = null, t9 = Date.now() - el + 80000, tSlow = Date.now() - el + 7000, tSkel = Date.now() - el + 4700;
     if (e) { try {
-        var st = document.createElement('style'); st.textContent = '#mDots{position:absolute;left:0;right:0;bottom:11%;text-align:center;z-index:5;pointer-events:none;font:600 .85rem/1.6 Tahoma,Arial,sans-serif;color:#ead397;direction:rtl}#mDots i{display:none}#mDots b{display:block;width:min(240px,62vw);height:8px;margin:0 auto;border-radius:99px;background:linear-gradient(100deg,rgba(240,194,90,.18) 30%,rgba(255,236,170,.85) 50%,rgba(240,194,90,.18) 70%);background-size:220% 100%;animation:mShim 1.3s linear infinite}#mDots small{display:block;margin-top:8px;opacity:0;transition:opacity .4s}#mDots.slow small{opacity:.9}@keyframes mShim{0%{background-position:120% 0}100%{background-position:-120% 0}}@media (prefers-reduced-motion:reduce){#mDots b{animation:none}}';
+        var st = document.createElement('style'); st.textContent = '#mDots{position:absolute;left:0;right:0;bottom:11%;text-align:center;z-index:5;pointer-events:none;font:600 .85rem/1.6 Tahoma,Arial,sans-serif;color:#ead397;direction:rtl}#mDots i{display:none}#mDots b{display:block;width:min(240px,62vw);height:8px;margin:0 auto;border-radius:99px;background:linear-gradient(100deg,rgba(240,194,90,.18) 30%,rgba(255,236,170,.85) 50%,rgba(240,194,90,.18) 70%);background-size:220% 100%;animation:mShim 1.3s linear infinite}#mDots small{display:block;margin-top:8px;opacity:0;transition:opacity .4s}#mDots.slow small{opacity:.9}@keyframes mShim{0%{background-position:120% 0}100%{background-position:-120% 0}}#mSkel{position:absolute;inset:0;z-index:4;display:none;padding:14px 14px 0;background:#0b3d30;direction:rtl}#v6Intro.skel>*:not(#mSkel):not(#mDots){opacity:0!important;transition:opacity .3s}#v6Intro.skel #mSkel{display:block}#v6Intro.skel #mDots{bottom:4%}#mSkel i,#mSkel .g i{display:block;border-radius:18px;background:linear-gradient(100deg,rgba(255,255,255,.06) 30%,rgba(255,236,170,.16) 50%,rgba(255,255,255,.06) 70%);background-size:220% 100%;animation:mShim 1.4s linear infinite}#mSkel .h{height:46px;border-radius:14px;margin-bottom:14px}#mSkel .b{height:min(34vw,210px);margin-bottom:14px;border-radius:22px}#mSkel .g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}#mSkel .g i{height:104px}#mSkel .c{height:120px;margin-bottom:12px}#mSkel .c.s{height:80px;width:70%}@media (min-width:700px){#mSkel{padding:20px 8vw 0}#mSkel .g{grid-template-columns:repeat(6,1fr)}}@media (prefers-reduced-motion:reduce){#mSkel i,#mSkel .g i{animation:none}}@media (prefers-reduced-motion:reduce){#mDots b{animation:none}}';
         document.head.appendChild(st);
+        var sk = document.createElement('div'); sk.id = 'mSkel'; sk.setAttribute('aria-hidden', 'true'); sk.innerHTML = '<i class="h"></i><i class="b"></i><div class="g"><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="c"></i><i class="c s"></i>'; e.appendChild(sk);
         dots = document.createElement('div'); dots.id = 'mDots'; dots.setAttribute('aria-live', 'polite'); dots.innerHTML = '<b></b><small>الشبكة بطيئة… نتأكد من أحدث نسخة</small>'; e.appendChild(dots);
     } catch (x) { } }
     function waitOut() {
         if (done) return;
-        if ((window.__mChecking || (!quick && window.__mRd)) && Date.now() < (quick ? t0q + 12000 : t9) && navigator.onLine !== false) { if (dots && Date.now() > tSlow) { dots.classList.add('slow'); var sm = dots.querySelector('small'); if (sm) sm.textContent = window.__mChecking ? 'انتظر قليلًا، الإنترنت لديك ضعيف — نتأكد من أحدث نسخة' : 'انتظر قليلًا، نحمّل قائمة القرّاء كاملة'; } return setTimeout(waitOut, 250); }
+        /* لا يُعرض الموقع قبل التأكد من آخر نسخة: إن وُجدت نسخة أحدث وتُنزَّل الآن ننتظرها (حتى 80ث)، وإلا فحص سريع */
+        var cap = window.__mReloading ? t9 : (quick ? t0q + 15000 : t9);
+        if ((window.__mChecking || window.__mReloading || (!quick && window.__mRd)) && Date.now() < cap && navigator.onLine !== false) { if (e && (quick || Date.now() > tSkel)) e.classList.add('skel'); if (dots && Date.now() > tSlow) { dots.classList.add('slow'); var sm = dots.querySelector('small'); if (sm) sm.textContent = window.__mChecking ? 'انتظر قليلًا، الإنترنت لديك ضعيف — نتأكد من أحدث نسخة' : 'انتظر قليلًا، نحمّل قائمة القرّاء كاملة'; } return setTimeout(waitOut, 250); }
         out();
     }
     var t0q = Date.now();
@@ -12807,7 +12811,7 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
 })();
 </script>
 
-<link rel="stylesheet" href="style.6811ad183b.css?h=6811ad183b"><script src="script.451e714e44.js?h=0ac2ed454e" defer></script>
+<link rel="stylesheet" href="style.6811ad183b.css?h=6811ad183b"><script src="script.451e714e44.js?h=fb750f3457" defer></script>
 <script src="assistant-cmd.2559bdf697.js?h=89def5db19" defer></script>
 <script src="travel.575fe86c2d.js?h=575fe86c2d" defer></script>
 <script src="reciters-nationality.7cebd14c9a.js?h=7cebd14c9a" defer></script><script src="playlist.29cb6d27a9.js?h=29cb6d27a9" defer></script>
@@ -12818,7 +12822,7 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
 <script src="adhan-config.6ae52d635c.js?h=faf2bc7356"></script>
 <script src="prayer.c5beb1abed.js?h=2a250748f3"></script>
 <script src="push-client.4214f64b48.js?h=32a86459f5"></script><script src="pushprompt.0000000000.js?h=5ff1d44364"></script><script src="audio-manager.6c123ab5bd.js?h=6a49ac1d15"></script><script src="notifications.05589a9a61.js?h=ca348249c1"></script><script src="notification-settings.bc601aaa58.js?h=bc601aaa58"></script><script src="prayer-notifications.610021a76a.js?h=610021a76a"></script><script src="iqama-notifications.8e8180306f.js?h=8e8180306f"></script><script src="adhkar-notifications.a924207814.js?h=a924207814"></script><script src="backgrounds.a7c6d115bb.js?h=b6c10c7ad8"></script>
-<script src="bg-user.0a4a84fb50.js?h=6efcf5890c" defer></script><script src="updater.99922a2b88.js?h=c0b58a018f"></script>
+<script src="bg-user.0a4a84fb50.js?h=6efcf5890c" defer></script><script src="updater.99922a2b88.js?h=7e3c99a376"></script>
 <script src="calendar.abb99a59d5.js?h=7b64af3e13"></script><script src="radius.f2a462260f.js?h=f2a462260f"></script><script src="favorites-ui.6030262305.js?h=6030262305"></script>
 
 <script src="mushaf.2c3d9931e4.js?h=7aa26d07cc"></script>
@@ -12826,6 +12830,7 @@ select.field{min-height:46px;appearance:auto;-webkit-appearance:menulist;backgro
 <script src="stories.0000000000.js?h=6f592b9778"></script>
 <script src="motion.0000000000.js?h=fa5fd8c269" defer></script>
 <script src="deeds.0000000000.js?h=b2c17ed506" defer></script>
+<script src="sites.0000000000.js?h=9f313e400a" defer></script>
 <script src="occasions.0000000000.js?h=e2247991cc"></script>
 <script src="cards.0000000000.js?h=e9961fa5cd"></script>
 <script src="mosques.01cef142c6.js?h=01cef142c6"></script>

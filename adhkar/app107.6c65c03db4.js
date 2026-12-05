@@ -502,6 +502,8 @@
         window.addEventListener('appinstalled', function () { LS('muslim-v107-installed', 1); if (bar)
             bar.classList.remove('show'); LS(K_OPEN, 0); LS(K_DONE, 0); setupNote('تم تثبيت التطبيق ✅', 'أغلق التطبيق <b>تمامًا مرة واحدة</b> ثم افتحه من أيقونته، وهذا كل شيء.', true); });
         function maybeShow() {
+            /* لا شريط تثبيت عند الدخول (طلب صاحب الموقع): يبقى التثبيت متاحًا من صفحة «تثبيت التطبيق» */
+            return;
             if (standalone() || LG('muslim-v107-installed', 0))
                 return;
             var snooze = LG('muslim-v107-install-snooze', 0);

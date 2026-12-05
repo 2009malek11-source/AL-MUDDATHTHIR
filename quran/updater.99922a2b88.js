@@ -195,9 +195,24 @@
             Promise.race([p, new Promise(function (r) { setTimeout(r, 25000); })]).then(done, done);
         })();
     }
+    /* نسخة جديدة نزلت سابقًا وتنتظر (waiting): تُفعَّل أثناء المقدمة ثم يُعاد التحميل، فلا تظهر النسخة القديمة */
+    function swapWaitingDuringIntro() {
+        try {
+            if (!navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+            navigator.serviceWorker.getRegistration().then(function (reg) {
+                if (!reg || !reg.waiting || playing() || !$('v6Intro') || window.__mReloading) return;
+                window.__mChecking = true; window.__mReloading = 1; busy = true;
+                var done = false, go = function () { if (done) return; done = true; if (reloadGuard()) location.reload(); else { window.__mChecking = false; } };
+                navigator.serviceWorker.addEventListener('controllerchange', go);
+                reg.waiting.postMessage({ type: 'skip-waiting' });
+                setTimeout(function () { if (!done) { done = true; window.__mReloading = 0; busy = false; window.__mChecking = false; } }, 6000);
+            }).catch(function () { });
+        } catch (e) { }
+    }
     function early() {
         legacyClean();
         if (busy || !window.fetch || navigator.onLine === false) return;
+        swapWaitingDuringIntro();
         window.__mChecking = true; window.__mRd = true;
         var n = 0, t0 = Date.now(), TO = [6500, 12000, 20000, 30000];
         function fin() { window.__mChecking = false; readersGate(); }
@@ -206,7 +221,8 @@
                 if (v === false) return fin();   /* الخادم ردّ (خطأ HTTP) فلا فائدة من الانتظار */
                 if (!v) { n++; if (Date.now() - t0 > 70000 || navigator.onLine === false) return fin(); return setTimeout(go, 700 * n); }
                 if (!newer(v)) return fin();
-                var inWindow = !!$('v6Intro') || (window.performance && performance.now ? performance.now() : 0) < 3600;
+                /* ما دامت المقدمة ظاهرة فالموقع لم يُعرض بعد: نحدّث قبل إظهاره (لا يرى المستخدم النسخة القديمة أبدًا) */
+                var ie = $('v6Intro'), inWindow = (ie && !/\bout\b/.test(ie.className)) || document.documentElement.classList.contains('v6-intro') || (window.performance && performance.now ? performance.now() : 0) < 3600;
                 if (inWindow && allowed(v.b) && !playing() && !busy) { busy = true; note(v.b); reloadTo(v.b); window.__mChecking = true; }
                 else { pending(v); fin(); }
             });

@@ -41,7 +41,14 @@
         links();
         if (chosen()) return;
         var n = 0;
-        (function wait() { if (document.getElementById('mDots') || document.getElementById('v6Intro')) { if (++n < 200) return setTimeout(wait, 500); } main(); })();
+        /* لا شيء يظهر عند الدخول: نافذة الخصوصية تُعرض بعد دقيقتين من الاستخدام الفعلي (وليس فوق المقدمة أو أي نافذة أخرى).
+           حتى ذلك الحين لا تُجمع أي إحصاءات (الإحصاءات لا تبدأ إلا بعد «قبول»). */
+        var t0 = Date.now();
+        (function wait() {
+            var busy = document.getElementById('v6Intro') || document.getElementById('mDots') || document.getElementById('wnCard') || document.getElementById('mPP') || document.hidden;
+            if (busy || Date.now() - t0 < 120000) { if (++n < 2000) return setTimeout(wait, 3000); return; }
+            if (!chosen()) main();
+        })();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

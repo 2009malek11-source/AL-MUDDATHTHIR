@@ -69,7 +69,19 @@
         }).catch(function () { });
     }
     var n = 0, t = setInterval(function () { if (install() || ++n > 40) { clearInterval(t); } }, 250);
-    setTimeout(soft, 9000);
+    /* لا نافذة عند الدخول: يُعرض طلب الإشعارات عند فتح «مواقيت الصلاة» أو بعد 3 دقائق من الاستخدام.
+       (الاشتراك الممنوح مسبقًا يُزامَن بصمت فورًا كي تصل إشعارات الأذان والإقامة دون أي نافذة) */
+    function silentSync() { var P = window.v115Push; if (!P || !window.Notification || Notification.permission !== 'granted') return; P.status().then(function (s) { if (s && s.code === 'needs-sync') { try { P.enable(true); } catch (e) { } } }).catch(function () { }); }
+    setTimeout(silentSync, 6000);
+    var asked = false;
+    function askOnce() { if (asked) return; asked = true; soft(); }
+    setTimeout(function () { if (!document.hidden) askOnce(); else document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); setTimeout(askOnce, 20000); } }); }, 180000);
+    (function hook() {
+        if (typeof window.show !== 'function') return setTimeout(hook, 500);
+        if (window.show.__mPP) return;
+        var o = window.show; var w = function (id) { var r = o.apply(this, arguments); try { if (/^(prayer|prayers|adhan|notif)/i.test(String(id || ''))) setTimeout(askOnce, 1500); } catch (e) { } return r; };
+        w.__mPP = 1; for (var k in o) { try { w[k] = o[k]; } catch (e) { } } window.show = w;
+    })();
     /* فتح قسم الدعم من إشعار «اشتقنا إليك» (?open=support أو رسالة من الـSW) */
     function openSupport() { var n = 0, t = setInterval(function () { if (window.MuslimSupport && window.MuslimSupport.open) { clearInterval(t); try { window.MuslimSupport.open(); } catch (e) { } } else if (++n > 40) clearInterval(t); }, 300); }
     try { if (new URLSearchParams(location.search).get('open') === 'support') openSupport(); } catch (e) { }

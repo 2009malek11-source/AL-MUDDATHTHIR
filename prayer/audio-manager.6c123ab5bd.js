@@ -13,7 +13,7 @@
     'use strict';
     var CACHE = 'muslim-notify-audio-v1';
     var IQ = window.IQAMA_CONFIG || { file: 'iqama.mp3', short: null };
-    var IQAMA_FILES = [IQ.file];
+    var IQAMA_FILES = IQ.file ? [IQ.file] : [];
     var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
     var A = null, curUrl = null, capTimer = null, unlocked = false, listeners = [];
     var KA = null, kaOn = false;

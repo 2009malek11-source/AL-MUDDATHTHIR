@@ -171,8 +171,11 @@
                 list = list.concat(await testEvents(now));
             }
             var seen = {};
+            /* تذكيرات الصلاة (قبل/أذان/إقامة/بعد/شروق) خاصة بالموقع الأصل وموقع «محرابي الصلاة» فقط */
+            var noPrayer = /\/(adhkar|quran)\//.test(location.pathname);
             list = list.filter(function (e) {
                 if (!e || !isFinite(e.t) || seen[e.id]) return false;
+                if (noPrayer && /^(before|adhan|iqama|after|sunrise|at)$/.test(String(e.kind || ''))) return false;
                 seen[e.id] = 1;
                 e.grace = e.grace || GRACE[e.kind] || 5 * 60e3;
                 return e.t > now - e.grace && e.t < now + HORIZON;
